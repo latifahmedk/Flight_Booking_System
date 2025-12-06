@@ -1,0 +1,29 @@
+{% extends "main.html" %}
+{% block content %}
+<div class="form-container">
+  <h2>Confirm Booking</h2>
+
+  <div class="flight-card" style="margin-bottom: 20px; background-color: #f0f0f0;">
+    <div class="flight-info">
+        <h3>{{ data.name }}</h3>
+        <p>{{ data.num }}</p>
+        <p><b>From:</b> {{ data.source }} <b>To:</b> {{ data.destination }}</p>
+        <p><b>Price:</b> {{ data.price }}</p>
+    </div>
+  </div>
+
+  <form method="POST">
+    {% csrf_token %}
+    <label>Passenger Name:</label>
+    <input type="text" name="passenger_name" placeholder="Enter Name" required><br>
+
+    <label>Passenger Age:</label>
+    <input type="number" name="passenger_age" placeholder="Enter Age" min="1" max="120" required><br>
+
+    <label>Passenger Email:</label>
+    <input type="email" name="passenger_email" placeholder="Enter Email" required><br>
+    
+    <input type="submit" value="Confirm & Book" class="submit-btn">
+  </form>
+</div>
+{% endblock content %}

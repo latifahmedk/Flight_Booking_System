@@ -1,0 +1,296 @@
+/* .search-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.add-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+}
+
+.flights-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.flight-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  width: 280px;
+}
+
+.flight-info h3 {
+  margin-bottom: 5px;
+  color: #7f1eb3;
+}
+
+.book-btn, .edit-btn, .delete-btn {
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 3px;
+}
+
+.book-btn { background: #28a745; }
+.edit-btn { background: #007bff; }
+.delete-btn { background: #dc3545; } */
+
+
+
+
+
+/* ================= GLOBAL RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f5f5f9;
+}
+
+/* ================= NAVBAR (main.html) ================= */
+.navbar {
+    background: #7f19d1;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.navbar a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+/* ================= CENTERED PAGES (Login/Register) ================= */
+center h2, center h1 {
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+center form {
+    margin-top: 20px;
+    width: 60%;
+}
+
+center form input[type="text"],
+center form input[type="password"],
+center form input[type="email"] {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+center form input[type="submit"] {
+    background: #7f19d1;
+    padding: 12px;
+    border-radius: 6px;
+    width: 100%;
+    font-size: 18px;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+center form input[type="submit"]:hover {
+    background: #5d12a4;
+}
+
+/* ================= SEARCH BAR ================= */
+.search-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 20px;
+}
+
+.search-container h2 {
+    font-size: 30px;
+    color: #333;
+}
+
+/* Book Flight Button */
+.add-btn {
+    background: #007bff;
+    padding: 12px 18px;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.add-btn:hover {
+    background: #0366d6;
+}
+
+/* Search Box */
+form input[name='q'] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    margin-bottom: 10px;
+}
+
+/* ================= FLIGHT CARDS ================= */
+.flights-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+.flight-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    transition: 0.2s ease-in-out;
+}
+
+.flight-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Flight Info Section */
+.flight-info h3 {
+    color: #7f19d1;
+    font-size: 22px;
+}
+
+/* Flight Inner Details */
+.flight-details p {
+    margin: 5px 0;
+}
+
+/* BOOK BUTTON */
+.book-btn {
+    background: #1b9c29;
+    padding: 10px 16px;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.book-btn:hover {
+    background: #0f7e1c;
+}
+
+/* EDIT BUTTON */
+.edit-btn {
+    background: #0066ff;
+    padding: 8px 14px;
+    color: white;
+    border-radius: 6px;
+    border: none;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.edit-btn:hover {
+    background: #004ec2;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+    background: #d11a1a;
+    padding: 8px 14px;
+    color: white;
+    border-radius: 6px;
+    border: none;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #a80000;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .search-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .add-btn {
+        width: 100%;
+    }
+}
+/* ============= SEARCH BAR FIX ============= */
+.search-box {
+    width: 100%;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 17px;
+    outline: none;
+    margin-bottom: 10px;
+}
+
+.search-btn {
+    width: 100%;
+    padding: 12px;
+    background: #7f19d1;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background: #5d12a4;
+}
+
+/* ============= CENTER BOOK BUTTON ============= */
+.book-btn {
+    background: #1b9c29;
+    padding: 10px 22px;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+
+    /* NEW → center inside card */
+    display: block;
+    margin: 15px auto 0 auto;
+}
+
+.book-btn:hover {
+    background: #0f7e1c;
+}

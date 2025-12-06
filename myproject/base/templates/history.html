@@ -1,0 +1,30 @@
+{% extends "main.html" %}
+{% block content %}
+<div class="search-container">
+  <h2>Booking History (Cancelled)</h2>
+</div>
+
+<div class="flights-section">
+  {% for b in bookings %}
+  <div class="flight-card" style="border-left: 5px solid red; opacity: 0.8;">
+    <div class="flight-info">
+      <h3>{{ b.flight.name }}</h3>
+      <p>{{ b.flight.num }}</p>
+      <p><b>Passenger:</b> {{ b.passenger_name }}</p>
+      <p><b>Route:</b> {{ b.flight.source }} to {{ b.flight.destination }}</p>
+    </div>
+    <div class="flight-details">
+      <p><b>Date:</b> {{ b.flight.date }}</p>
+      <p><b>Status:</b> <span style="color:red">{{ b.status }}</span></p>
+      
+      <form action="{% url 'delete_booking_permanent' b.id %}" method="POST">
+          {% csrf_token %}
+          <button type="submit" class="delete-btn" style="background-color: darkred;">Permanent Delete</button>
+      </form>
+    </div>
+  </div>
+  {% empty %}
+  <p>No history found.</p>
+  {% endfor %}
+</div>
+{% endblock content %}

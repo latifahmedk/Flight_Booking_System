@@ -1,0 +1,13 @@
+{% extends "main.html" %}
+
+{% block content %}
+<div class="form-container">
+  <h2>Delete Flight</h2>
+  <p>Are you sure you want to delete <b>{{ flight.name }}</b> ({{ flight.num }})?</p>
+  <form method="POST">
+    {% csrf_token %}
+    <input type="submit" value="Confirm Delete" class="delete-btn">
+    <a href="{% url 'home' %}" class="cancel-btn">Cancel</a>
+  </form>
+</div>
+{% endblock content %}

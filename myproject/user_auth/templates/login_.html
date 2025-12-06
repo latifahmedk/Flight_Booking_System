@@ -1,0 +1,19 @@
+{% extends "main.html" %}
+
+{% block content %}
+<center>
+    <h2>Login Here</h2>
+    {% if status %}
+       <h2 style='color:red'>Enter wrong credintials!! Try again</h2>
+      {% endif %}
+    <form action="" method="POST">
+        {% csrf_token %}
+        <label for="">Username</label>
+        <input type="text" name="username" id=""><br>
+        <label for="">Password</label>
+        <input type="password" name="password"><br>
+        <input type="submit">
+    </form>
+</center>
+{% endblock content %}
+

@@ -1,0 +1,32 @@
+{% extends "main.html" %}
+
+{% block content %}
+<div class="form-container">
+  <h2>Flight Booking Form</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <label>Flight Name:</label>
+    <input type="text" name="name" required><br>
+
+    <label>Flight Number:</label>
+    <input type="text" name="num" required><br>
+
+    <label>From:</label>
+    <input type="text" name="source" required><br>
+
+    <label>To:</label>
+    <input type="text" name="destination" required><br>
+
+    <label>Departure Time:</label>
+    <input type="text" name="departure_time" required><br>
+
+    <label>Date:</label>
+    <input type="text" name="date" required><br>
+
+    <label>Price:</label>
+    <input type="text" name="price" required><br>
+    
+    <input type="submit" value="Add Flight" class="submit-btn">
+  </form>
+</div>
+{% endblock content %}

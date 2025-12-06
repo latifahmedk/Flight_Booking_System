@@ -1,0 +1,17 @@
+{% extends "main.html" %}
+{% block content %}
+<div class="form-container">
+  <h2>Edit Flight</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <label>Flight Name:</label><input type="text" name="name" value="{{ flight.name }}">
+    <label>Flight Number:</label><input type="text" name="num" value="{{ flight.num }}">
+    <label>From:</label><input type="text" name="source" value="{{ flight.source }}">
+    <label>To:</label><input type="text" name="destination" value="{{ flight.destination }}">
+    <label>Departure Time:</label><input type="text" name="departure_time" value="{{ flight.departure_time }}">
+    <label>Date:</label><input type="text" name="date" value="{{ flight.date }}">
+    <label>Price:</label><input type="text" name="price" value="{{ flight.price }}">
+    <input type="submit" value="Update Flight" class="submit-btn">
+  </form>
+</div>
+{% endblock content %}

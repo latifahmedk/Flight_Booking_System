@@ -1,0 +1,39 @@
+{% extends "main.html" %}
+{% block content %}
+
+
+<div class="search-container">
+  <h2>All Available Flights</h2>
+  <a href="{% url 'add_flight' %}">
+    <button class="add-btn">Book Flight</button>
+  </a>
+</div>
+{% comment %} search bar {% endcomment %}
+<div>
+  <form action="">
+        <input type="text" name='q' placeholder='search here....'>
+        <input type="submit" value="search" class="search-btn">
+    </form>
+</div>
+<div class="flights-section">
+  {% for i in key_data %}
+  <div class="flight-card">
+    <div class="flight-info">
+      <h3>{{ i.name }}</h3>
+      <p>{{ i.num }}</p>
+      <p><b>From:</b> {{ i.source }}</p>
+      <p><b>To:</b> {{ i.destination }}</p>
+    </div>
+    <div class="flight-details">
+    <p><b>Departure:</b> {{ i.departure_time }}</p>
+    <p><b>Date:</b> {{ i.date }}</p>
+    <p><b>Price:</b> {{ i.price }}</p>
+    
+    <a href="{% url 'booking_form' i.id %}"><button class="book-btn">Book</button></a>
+</div>
+  </div>
+  {% empty %}
+  <p>No flights available.</p>
+  {% endfor %}
+</div>
+{% endblock content %}
